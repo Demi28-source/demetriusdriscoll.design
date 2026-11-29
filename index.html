@@ -1,0 +1,1591 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Demetrius Driscoll — Graphic Designer &amp; Illustrator</title>
+  <meta name="description" content="Demetrius Driscoll is a graphic designer and illustrator specializing in brand identity, print design, and editorial layout — with over 2 decades of experience in print and design."/>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZGTQLHJXXR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-ZGTQLHJXXR');
+  </script>
+
+  <!-- Update og:url once the site has a live domain -->
+  <meta property="og:type" content="website"/>
+  <meta property="og:title" content="Demetrius Driscoll — Graphic Designer & Illustrator"/>
+  <meta property="og:description" content="Uncommon design — illustration, graphic design, and print crafted with intention."/>
+  <meta property="og:image" content="Images/og-image.png"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="Demetrius Driscoll — Graphic Designer & Illustrator"/>
+  <meta name="twitter:description" content="Uncommon design — illustration, graphic design, and print crafted with intention."/>
+  <meta name="twitter:image" content="Images/og-image.png"/>
+
+  <link rel="icon" type="image/png" sizes="512x512" href="Images/favicon-512.png"/>
+  <link rel="icon" type="image/png" sizes="32x32" href="Images/favicon-32.png"/>
+  <link rel="apple-touch-icon" sizes="180x180" href="Images/favicon-180.png"/>
+
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,700&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --charcoal: #1E1E1C;
+      --charcoal-mid: #2C2C29;
+      --orange: #E8580A;
+      --cream: #F0EDE6;
+      --mid: #8A8780;
+      --rule: rgba(255,255,255,0.08);
+      --serif: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+      --sans: 'Syne', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--charcoal);
+      color: var(--cream);
+      font-family: var(--sans);
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* CURSOR */
+    .cursor-dot {
+      position: fixed; pointer-events: none; z-index: 9999;
+      width: 6px; height: 6px;
+      background: var(--orange); border-radius: 50%;
+      transform: translate(-50%,-50%);
+    }
+    .cursor-ring {
+      position: fixed; pointer-events: none; z-index: 9998;
+      width: 36px; height: 36px;
+      border: 1px solid rgba(232,88,10,0.5); border-radius: 50%;
+      transform: translate(-50%,-50%);
+      transition: width 0.25s, height 0.25s, border-color 0.25s;
+    }
+    .cursor-ring.hover { width: 56px; height: 56px; border-color: var(--orange); }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 32px 52px;
+      opacity: 0; transform: translateY(-16px); pointer-events: none;
+      transition: opacity 0.5s ease, transform 0.5s ease, background 0.4s, backdrop-filter 0.4s;
+    }
+    nav.visible { opacity: 1; transform: none; pointer-events: auto; }
+    nav.bg { background: rgba(30,30,28,0.92); backdrop-filter: blur(12px); }
+    .nav-logo {
+      font-family: var(--sans); font-weight: 700; font-size: 13px;
+      letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--cream); text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links a {
+      font-size: 11px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--mid); text-decoration: none; transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--cream); }
+    .nav-avail {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--orange);
+    }
+    .nav-dot { width: 6px; height: 6px; background: var(--orange); border-radius: 50%; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+    /* HERO */
+    .hero {
+      height: 100vh; display: flex; flex-direction: column;
+      justify-content: flex-end; padding: 0 52px 60px;
+      position: relative; overflow: hidden;
+    }
+    /* Sits behind .hero-content within the hero, since it comes first in the DOM. */
+    .hero-shape {
+      position: absolute; top: 0; bottom: 0; right: -5%;
+      width: 52vw;
+      background: var(--charcoal-mid); border-radius: 2px;
+    }
+    .hero-shape-inner {
+      position: absolute; top: 80px; left: 6%; right: 6%;
+      height: 70vh;
+      border: 1px solid rgba(232,88,10,0.1);
+      overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    /* Right-hand hero panel — column navigation, revealed on intro finish */
+    .hero-nav-cols {
+      position: absolute; inset: 0; display: flex;
+      transform: translateY(100%);
+      transition: transform 0.9s cubic-bezier(0.22,1,0.36,1) 0.25s;
+    }
+    body.intro-done .hero-nav-cols { transform: translateY(0); }
+    .hero-nav-col {
+      flex: 1; position: relative;
+      border-right: 1px solid var(--rule);
+      text-decoration: none; cursor: none;
+      transition: background 0.5s ease;
+    }
+    .hero-nav-col:last-child { border-right: none; }
+    .hero-nav-col-num {
+      position: absolute; top: 20px; left: 0; right: 0; text-align: center;
+      font-family: var(--sans); font-size: 10px; font-weight: 700;
+      letter-spacing: 0.22em; color: rgba(232,88,10,0.45);
+      transition: color 0.4s ease;
+    }
+    .hero-nav-col-word {
+      position: absolute; top: 64px; left: 8px; right: 8px;
+      transform: translateY(-50%);
+      text-align: center; font-family: var(--serif); font-weight: 300;
+      font-size: clamp(13px,1.4vw,19px); line-height: 1.3;
+      color: var(--mid);
+      transition: top 0.5s cubic-bezier(0.22,1,0.36,1), color 0.4s ease, font-weight 0.3s ease;
+    }
+    .hero-nav-col:hover { background: var(--orange); }
+    .hero-nav-col:hover .hero-nav-col-num { color: rgba(30,30,28,0.5); }
+    .hero-nav-col:hover .hero-nav-col-word { top: 50%; color: var(--charcoal); font-weight: 600; }
+    .hero-content { position: relative; z-index: 10; max-width: 700px; }
+    .hero-logo { width: clamp(72px,9vw,120px); height: auto; display: block; margin-bottom: 40px; opacity: 0; transform: translateY(28px); transition: opacity 0.8s ease, transform 0.8s ease; }
+    .hero-eyebrow { font-size: 11px; font-weight: 600; letter-spacing: 0.28em; text-transform: uppercase; color: var(--orange); margin-bottom: 24px; opacity: 0; transform: translateY(28px); transition: opacity 0.8s ease, transform 0.8s ease; }
+    .hero-title { font-family: var(--serif); font-size: clamp(52px,7vw,108px); font-weight: 300; line-height: 0.95; letter-spacing: -0.02em; margin-bottom: 36px; opacity: 0; transform: translateY(28px); transition: opacity 0.8s ease 0.12s, transform 0.8s ease 0.12s; }
+    .hero-title em { font-style: normal; font-weight: 700; color: var(--orange); }
+    .hero-title .indent { padding-left: 0; display: block; }
+    .hero-bottom { display: flex; align-items: flex-end; justify-content: space-between; opacity: 0; transform: translateY(28px); transition: opacity 0.8s ease 0.28s, transform 0.8s ease 0.28s; }
+    body.intro-done .hero-logo,
+    body.intro-done .hero-eyebrow,
+    body.intro-done .hero-title,
+    body.intro-done .hero-bottom { opacity: 1; transform: none; }
+    .hero-desc { font-size: 14px; font-weight: 400; line-height: 1.8; color: var(--mid); max-width: 320px; }
+    .hero-scroll { display: flex; align-items: center; gap: 14px; font-size: 11px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--mid); text-decoration: none; transition: color 0.2s; }
+    .hero-scroll:hover { color: var(--cream); }
+    .scroll-line { width: 1px; height: 48px; background: linear-gradient(to bottom, var(--orange), transparent); }
+
+    /* MARQUEE */
+    .marquee-wrap { overflow: hidden; padding: 14px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); background: var(--charcoal-mid); }
+    .marquee-track { display: flex; animation: marquee 60s linear infinite; white-space: nowrap; }
+    .marquee-item { flex-shrink: 0; font-family: var(--serif); font-size: 11px; font-weight: 300; color: rgba(138,135,128,0.6); padding: 0 32px; letter-spacing: 0.12em; text-transform: uppercase; }
+    .marquee-item span { font-family: var(--sans); font-size: 9px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(232,88,10,0.55); margin: 0 12px; }
+    @keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+    /* WORK */
+    #work { padding: 100px 52px; }
+    .work-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 72px; }
+    .work-title { font-family: var(--serif); font-size: clamp(36px,5vw,64px); font-weight: 300; line-height: 1.1; letter-spacing: -0.01em; }
+    .work-title em { font-style: normal; font-weight: 700; color: var(--orange); }
+    .work-meta { font-size: 11px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--mid); }
+
+    .projects { display: flex; flex-direction: column; gap: 3px; }
+    .p-row { display: grid; gap: 3px; }
+    .p-row-2 { grid-template-columns: 1fr 1fr; }
+    .p-row-full { grid-template-columns: 1fr; }
+    .p-row-3 { grid-template-columns: 1.6fr 1fr 1fr; }
+
+    .p-card {
+      position: relative; overflow: hidden; aspect-ratio: 4/3;
+      cursor: none;
+    }
+    .p-row-full .p-card { aspect-ratio: 21/9; }
+
+    .p-thumb {
+      width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+      transition: transform 0.7s cubic-bezier(0.25,0.46,0.45,0.94);
+      will-change: transform; -webkit-backface-visibility: hidden; backface-visibility: hidden;
+    }
+    .p-card:hover .p-thumb { transform: scale(1.06); }
+
+    .bg-a { background: #252520; }
+    .bg-b { background: #2E2A25; }
+    .bg-c { background: #1A1F1E; }
+    .bg-d { background: #2A2320; }
+    .bg-e { background: #1E2024; }
+    .bg-f { background: #28251F; }
+    .bg-g { background: #0D0D0D; }
+
+    .p-deco { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 40px; width: 100%; height: 100%; }
+    .deco-big { font-family: var(--serif); font-size: clamp(28px,4.5vw,70px); font-weight: 300; color: rgba(232,88,10,0.12); letter-spacing: -0.02em; line-height: 1; text-align: center; user-select: none; transition: color 0.5s; }
+    .p-card:hover .deco-big { color: rgba(232,88,10,0.24); }
+    .deco-hr { width: 60px; height: 1px; background: rgba(232,88,10,0.18); transition: width 0.4s; }
+    .p-card:hover .deco-hr { width: 110px; }
+    .deco-sm { font-family: var(--sans); font-size: 10px; font-weight: 700; letter-spacing: 0.28em; text-transform: uppercase; color: rgba(232,88,10,0.15); }
+    .deco-ring { width: 70px; height: 70px; border-radius: 50%; border: 1px solid rgba(232,88,10,0.12); transition: transform 0.5s, border-color 0.4s; }
+    .p-card:hover .deco-ring { transform: scale(1.35); border-color: rgba(232,88,10,0.22); }
+    .deco-dots { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; width: 100px; }
+    .deco-dot-cell { aspect-ratio: 1; border: 1px solid rgba(232,88,10,0.12); }
+
+    .p-overlay { position: absolute; inset: 0; background: rgba(30,30,28,0); display: flex; align-items: flex-end; padding: 28px 32px; transition: background 0.4s; z-index: 10; }
+    .p-card:hover .p-overlay { background: rgba(30,30,28,0.68); }
+    .p-info { opacity: 0; transform: translateY(10px); transition: opacity 0.3s, transform 0.3s; }
+    .p-card:hover .p-info { opacity: 1; transform: none; }
+    .p-num { font-size: 10px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--orange); margin-bottom: 6px; }
+    .p-name { font-family: var(--serif); font-size: clamp(17px,2vw,26px); font-weight: 300; line-height: 1.1; color: var(--cream); }
+    .p-type { font-size: 11px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(240,237,230,0.5); margin-top: 5px; }
+
+    /* "View" icon on hover */
+    .p-view-icon {
+      position: absolute; top: 24px; right: 24px;
+      width: 40px; height: 40px; border-radius: 50%;
+      border: 1px solid rgba(232,88,10,0.6);
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; transform: scale(0.8);
+      transition: opacity 0.3s, transform 0.3s;
+      z-index: 11;
+    }
+    .p-card:hover .p-view-icon { opacity: 1; transform: scale(1); }
+    .p-view-icon svg { width: 16px; height: 16px; stroke: var(--orange); fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* STATEMENT */
+    .statement { padding: 110px 52px; border-top: 1px solid var(--rule); display: grid; grid-template-columns: 200px 1fr; gap: 80px; align-items: center; }
+    .stmt-label { font-size: 11px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--orange); }
+    .stmt-text { font-family: var(--serif); font-size: clamp(28px,3.5vw,52px); font-weight: 300; line-height: 1.25; letter-spacing: -0.01em; }
+    .stmt-text em { font-style: normal; font-weight: 700; color: var(--orange); }
+
+    /* ABOUT */
+    #about { padding: 80px 52px 120px; border-top: 1px solid var(--rule); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+    .about-eyebrow { font-size: 11px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--orange); margin-bottom: 28px; }
+    .about-heading { font-family: var(--serif); font-size: clamp(34px,4vw,56px); font-weight: 300; line-height: 1.1; letter-spacing: -0.01em; margin-bottom: 36px; }
+    .about-heading em { font-style: normal; font-weight: 700; color: var(--orange); }
+    .about-body { font-size: 15px; font-weight: 400; line-height: 1.85; color: var(--mid); }
+    .about-body p + p { margin-top: 20px; }
+    .portrait { aspect-ratio: 3/4; background: var(--charcoal-mid); display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; margin-bottom: 36px; }
+    .portrait-ring { width: 100px; height: 130px; border-radius: 50%; border: 1px solid rgba(232,88,10,0.15); }
+    .portrait-bl { position: absolute; bottom: 20px; left: 20px; font-size: 10px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--mid); }
+    .portrait-br { position: absolute; bottom: 20px; right: 20px; font-family: var(--serif); font-weight: 500; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--orange); }
+    .disc-list { border-top: 1px solid var(--rule); }
+    .disc-item { display: flex; justify-content: space-between; align-items: center; padding: 18px 0; border-bottom: 1px solid var(--rule); transition: padding-left 0.3s; }
+    .disc-item:hover { padding-left: 8px; }
+    .disc-name { font-family: var(--serif); font-size: 20px; font-weight: 300; }
+    .disc-name em { font-style: normal; font-weight: 600; }
+    .disc-tag { font-size: 10px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--orange); }
+
+    /* ══════════════════════════════════════
+       FREE RESOURCES
+    ══════════════════════════════════════ */
+    #resources { padding: 100px 52px; border-top: 1px solid var(--rule); }
+    .resources-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 56px; }
+    .resources-title { font-family: var(--serif); font-size: clamp(36px,5vw,64px); font-weight: 300; line-height: 1.1; letter-spacing: -0.01em; }
+    .resources-title em { font-style: normal; font-weight: 700; color: var(--orange); }
+    .resources-desc { font-size: 14px; font-weight: 400; line-height: 1.8; color: var(--mid); max-width: 400px; text-align: right; }
+
+    /* Ko-fi support callout */
+    .kofi-callout {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 32px 40px; margin-bottom: 56px;
+      border: 1px solid rgba(232,88,10,0.2);
+      background: var(--charcoal-mid);
+    }
+    .kofi-callout-text { display: flex; flex-direction: column; gap: 6px; }
+    .kofi-label { font-size: 10px; font-weight: 700; letter-spacing: 0.28em; text-transform: uppercase; color: var(--orange); }
+    .kofi-msg { font-family: var(--serif); font-size: clamp(16px,2vw,22px); font-weight: 300; line-height: 1.2; }
+    .kofi-btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 14px 32px; flex-shrink: 0;
+      background: var(--orange); color: var(--charcoal);
+      font-family: var(--sans); font-size: 11px; font-weight: 700;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      text-decoration: none; transition: background 0.2s;
+    }
+    .kofi-btn:hover { background: var(--cream); }
+    .kofi-btn svg { width: 16px; height: 16px; fill: currentColor; }
+
+    /* Download cards */
+    .dl-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; }
+    .dl-card {
+      background: var(--charcoal-mid); padding: 40px 36px;
+      display: flex; flex-direction: column; gap: 18px;
+      transition: background 0.3s;
+    }
+    .dl-card:hover { background: #333330; }
+    .dl-icon {
+      width: 52px; height: 52px;
+      border: 1px solid rgba(232,88,10,0.25);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .dl-icon svg { width: 22px; height: 22px; stroke: var(--orange); fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+    .dl-tag { font-size: 10px; font-weight: 700; letter-spacing: 0.28em; text-transform: uppercase; color: var(--orange); }
+    .dl-title { font-family: var(--serif); font-size: clamp(18px,2vw,26px); font-weight: 300; line-height: 1.15; }
+    .dl-title em { font-style: normal; font-weight: 700; color: var(--orange); }
+    .dl-desc { font-size: 13px; font-weight: 400; line-height: 1.75; color: var(--mid); flex: 1; }
+    .dl-btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 14px 0; margin-top: 8px;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--cream); text-decoration: none;
+      border-top: 1px solid var(--rule);
+      transition: color 0.2s, gap 0.2s;
+    }
+    .dl-btn:hover { color: var(--orange); gap: 18px; }
+    .dl-btn svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+    @media (max-width: 900px) {
+      #resources { padding: 60px 24px; }
+      .resources-header { flex-direction: column; align-items: flex-start; gap: 16px; }
+      .resources-desc { text-align: left; max-width: 100%; }
+      .kofi-callout { flex-direction: column; align-items: flex-start; gap: 24px; }
+      .dl-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ══════════════════════════════════════
+       MERCH
+    ══════════════════════════════════════ */
+    #merch { padding: 100px 52px; border-top: 1px solid var(--rule); }
+    .merch-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 72px; }
+    .merch-title { font-family: var(--serif); font-size: clamp(36px,5vw,64px); font-weight: 300; line-height: 1.1; letter-spacing: -0.01em; }
+    .merch-title em { font-style: normal; font-weight: 700; color: var(--orange); }
+    .merch-meta { font-size: 11px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--mid); }
+    .merch-meta a { color: var(--orange); text-decoration: none; border-bottom: 1px solid rgba(232,88,10,0.3); padding-bottom: 2px; transition: border-color 0.2s; }
+    .merch-meta a:hover { border-color: var(--orange); }
+
+    /* Shop button inside merch lightbox */
+    .lb-shop-btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      margin-top: 28px; padding: 14px 28px;
+      background: var(--orange);
+      color: var(--charcoal);
+      font-family: var(--sans); font-size: 11px; font-weight: 700;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      text-decoration: none; border: none;
+      transition: background 0.2s;
+    }
+    .lb-shop-btn:hover { background: var(--cream); }
+    .lb-shop-btn svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+    @media (max-width: 900px) {
+      #merch { padding: 60px 24px; }
+      .merch-header { flex-direction: column; align-items: flex-start; gap: 12px; }
+    }
+
+    /* ORANGE MARQUEE */
+    .marquee-orange { overflow: hidden; padding: 18px 0; background: var(--orange); }
+    .marquee-orange .marquee-item { color: rgba(30,30,28,0.55); }
+    .marquee-orange .marquee-item span { color: var(--charcoal); }
+    .marquee-orange .marquee-track { animation-direction: reverse; }
+
+    /* FOOTER */
+    footer { padding: 52px 52px 40px; border-top: 1px solid var(--rule); }
+    .footer-top { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 56px; }
+    .footer-heading { font-family: var(--serif); font-size: clamp(34px,5vw,64px); font-weight: 300; line-height: 1.0; letter-spacing: -0.02em; }
+    .footer-heading em { font-style: normal; font-weight: 700; color: var(--orange); }
+    .footer-logo { height: clamp(64px,7vw,100px); width: auto; display: block; }
+    .footer-email { font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--orange); text-decoration: none; border-bottom: 1px solid rgba(232,88,10,0.3); padding-bottom: 4px; transition: border-color 0.2s; }
+    .footer-email:hover { border-color: var(--orange); }
+    .footer-bottom { display: flex; justify-content: space-between; align-items: center; padding-top: 28px; border-top: 1px solid var(--rule); }
+    .footer-copy { font-size: 11px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--mid); }
+    .footer-socials { display: flex; gap: 28px; list-style: none; }
+    .footer-socials a { font-size: 11px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--mid); text-decoration: none; transition: color 0.2s; }
+    .footer-socials a:hover { color: var(--orange); }
+
+    /* BACK TO TOP */
+    .back-to-top {
+      position: fixed; right: 36px; bottom: 36px; z-index: 150;
+      width: 52px; height: 52px; border-radius: 50%;
+      background: var(--orange); border: none; cursor: none;
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; transform: translateY(14px); pointer-events: none;
+      transition: opacity 0.4s ease, transform 0.4s ease, background 0.2s ease;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.4);
+    }
+    .back-to-top.visible { opacity: 1; transform: none; pointer-events: auto; }
+    .back-to-top:hover { background: var(--cream); }
+    .back-to-top svg { width: 20px; height: 20px; stroke: var(--charcoal); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    @media (max-width: 900px) {
+      .back-to-top { right: 20px; bottom: 20px; width: 46px; height: 46px; }
+    }
+
+    /* ══════════════════════════════════════
+       LIGHTBOX
+    ══════════════════════════════════════ */
+    .lb-backdrop {
+      position: fixed; inset: 0; z-index: 1000;
+      background: rgba(18,18,16,0.96);
+      backdrop-filter: blur(16px);
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+    .lb-backdrop.open {
+      opacity: 1; pointer-events: all;
+    }
+
+    /* Close button */
+    .lb-close {
+      position: absolute; top: 28px; right: 36px;
+      width: 48px; height: 48px; border-radius: 50%;
+      border: 1px solid rgba(232,88,10,0.4);
+      background: transparent;
+      display: flex; align-items: center; justify-content: center;
+      cursor: none; color: var(--cream);
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .lb-close:hover { border-color: var(--orange); background: rgba(232,88,10,0.1); }
+    .lb-close svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.5; stroke-linecap: round; }
+
+    /* Counter */
+    .lb-counter {
+      position: absolute; top: 36px; left: 52px;
+      font-family: var(--sans); font-size: 11px; font-weight: 600;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--mid);
+    }
+    .lb-counter span { color: var(--orange); }
+
+    /* Main layout */
+    .lb-inner {
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      width: 90vw; max-width: 1300px;
+      height: 80vh; max-height: 800px;
+      gap: 0;
+      transform: translateY(24px) scale(0.97);
+      transition: transform 0.4s ease;
+    }
+    .lb-backdrop.open .lb-inner {
+      transform: none;
+    }
+
+    /* Image panel */
+    .lb-image-panel {
+      background: var(--charcoal-mid);
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+    .lb-image-bg {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .lb-deco-text {
+      font-family: var(--serif);
+      font-size: clamp(60px, 10vw, 140px);
+      font-weight: 300;
+      color: rgba(232,88,10,0.1);
+      letter-spacing: -0.02em;
+      line-height: 1;
+      user-select: none;
+      transition: opacity 0.3s;
+	  z-index: -1;
+    }
+
+    /* Info panel */
+    .lb-info-panel {
+      background: var(--charcoal);
+      border-left: 1px solid var(--rule);
+      padding: 64px 48px 48px;
+      display: flex; flex-direction: column;
+      justify-content: space-between;
+      overflow-y: auto;
+    }
+
+    .lb-tag {
+      font-size: 10px; font-weight: 700;
+      letter-spacing: 0.28em; text-transform: uppercase;
+      color: var(--orange); margin-bottom: 20px;
+    }
+    .lb-title {
+      font-family: var(--serif);
+      font-size: clamp(28px, 3vw, 44px);
+      font-weight: 300; line-height: 1.1;
+      letter-spacing: -0.01em;
+      margin-bottom: 24px;
+    }
+    .lb-title em { font-style: normal; font-weight: 700; color: var(--orange); }
+    .lb-desc {
+      font-size: 14px; font-weight: 400;
+      line-height: 1.8; color: var(--mid);
+      flex: 1;
+    }
+
+    .lb-meta {
+      margin-top: 40px;
+      padding-top: 28px;
+      border-top: 1px solid var(--rule);
+    }
+    .lb-meta-row {
+      display: flex; justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--rule);
+      font-size: 12px;
+    }
+    .lb-meta-key { font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mid); }
+    .lb-meta-val { color: var(--cream); }
+
+    /* Nav arrows */
+    .lb-nav {
+      position: absolute;
+      top: 50%; transform: translateY(-50%);
+      width: 52px; height: 52px; border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.1);
+      background: rgba(30,30,28,0.6);
+      display: flex; align-items: center; justify-content: center;
+      cursor: none; transition: border-color 0.2s, background 0.2s;
+      z-index: 10;
+    }
+    .lb-nav:hover { border-color: var(--orange); background: rgba(232,88,10,0.15); }
+    .lb-nav svg { width: 20px; height: 20px; stroke: var(--cream); fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+    .lb-prev { left: 20px; }
+    .lb-next { right: 20px; }
+
+    /* Dot indicators */
+    .lb-dots {
+      position: absolute; bottom: 24px;
+      left: 0; right: 400px;
+      display: flex; align-items: center; justify-content: center;
+      gap: 8px;
+    }
+    .lb-dot {
+      width: 5px; height: 5px; border-radius: 50%;
+      background: rgba(255,255,255,0.2);
+      transition: background 0.3s, transform 0.3s;
+      cursor: none;
+    }
+    .lb-dot.active { background: var(--orange); transform: scale(1.4); }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp { from{opacity:0;transform:translateY(28px)} to{opacity:1;transform:none} }
+    .reveal { opacity: 0; transform: translateY(32px); transition: opacity 0.75s ease, transform 0.75s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+
+    /* ══════════════════════════════════════
+       INTRO LOADER
+    ══════════════════════════════════════ */
+    body.intro-active { overflow: hidden; }
+
+    .intro-loader {
+      position: fixed; inset: 0; z-index: 3000;
+      background: var(--charcoal);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 30px;
+      opacity: 1; visibility: visible;
+      transition: opacity 0.8s ease, transform 0.8s ease, visibility 0.8s;
+    }
+    .intro-loader.done { opacity: 0; transform: translateY(-4%); visibility: hidden; pointer-events: none; }
+
+    .intro-mark { position: relative; width: 84px; height: 84px; display: flex; align-items: center; justify-content: center; }
+    .intro-ring { position: absolute; border-radius: 50%; border: 1px solid rgba(232,88,10,0.22); }
+    .intro-ring-a { inset: 0; border-top-color: var(--orange); border-right-color: var(--orange); animation: introSpin 2.6s linear infinite; }
+    .intro-ring-b { inset: 22%; border-bottom-color: var(--orange); animation: introSpin 1.8s linear infinite reverse; }
+    .intro-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--orange); animation: pulse 1.4s ease infinite; }
+    @keyframes introSpin { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+
+    .intro-word {
+      font-family: var(--serif); font-weight: 300; font-size: clamp(20px,2.4vw,30px);
+      letter-spacing: -0.01em; color: var(--cream); text-align: center;
+      opacity: 0; transform: translateY(10px);
+      animation: fadeUp 0.8s ease 0.45s forwards;
+    }
+    .intro-word em { font-style: normal; font-weight: 700; color: var(--orange); }
+
+    .intro-progress { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+    .intro-pct { font-family: var(--sans); font-size: 11px; font-weight: 700; letter-spacing: 0.3em; color: var(--mid); font-variant-numeric: tabular-nums; }
+    .intro-bar { width: 220px; height: 1px; background: var(--rule); overflow: hidden; position: relative; }
+    .intro-bar-fill { position: absolute; top: 0; bottom: 0; left: 0; width: 0%; background: var(--orange); }
+
+    @media (max-width: 900px) {
+      .intro-word { font-size: 20px; padding: 0 24px; }
+      .intro-bar { width: 160px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .intro-ring-a, .intro-ring-b, .intro-dot { animation: none; }
+      .hero-nav-cols { transition: none; }
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      nav {
+        padding: 18px 24px; opacity: 1; transform: none; pointer-events: auto;
+        background: rgba(30,30,28,0.92); backdrop-filter: blur(12px);
+        flex-direction: column; align-items: flex-start; gap: 12px;
+      }
+      .nav-avail { display: none; }
+      .nav-links { gap: 20px; flex-wrap: wrap; }
+      .hero { padding: 0 24px 48px; }
+      .hero-shape { display: none; }
+      .hero-title .indent { padding-left: 0; }
+      #work, #about { padding: 60px 24px; }
+      .work-header { flex-direction: column; align-items: flex-start; gap: 12px; }
+      .p-row-2, .p-row-3 { grid-template-columns: 1fr; }
+      .p-row-full .p-card { aspect-ratio: 4/3; }
+      .statement { padding: 80px 24px; grid-template-columns: 1fr; gap: 20px; }
+      .about-grid { grid-template-columns: 1fr; }
+      footer { padding: 48px 24px 32px; }
+      .footer-top { flex-direction: column; align-items: flex-start; gap: 24px; }
+      .lb-inner { grid-template-columns: 1fr; height: auto; width: 95vw; }
+      .lb-info-panel { padding: 36px 28px; min-height: 320px; }
+      .lb-nav.lb-next { right: 20px; }
+      .lb-dots { right: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══ INTRO LOADER ══ -->
+<div class="intro-loader" id="introLoader">
+  <div class="intro-mark">
+    <span class="intro-ring intro-ring-a"></span>
+    <span class="intro-ring intro-ring-b"></span>
+    <span class="intro-dot"></span>
+  </div>
+  <p class="intro-word">Uncommon <em>Design.</em></p>
+  <div class="intro-progress">
+    <span class="intro-pct" id="introPct">000</span>
+    <div class="intro-bar"><div class="intro-bar-fill" id="introBarFill"></div></div>
+  </div>
+</div>
+
+<div class="cursor-dot" id="cDot"></div>
+<div class="cursor-ring" id="cRing"></div>
+
+<!-- ══ LIGHTBOX ══ -->
+<div class="lb-backdrop" id="lightbox" role="dialog" aria-modal="true">
+  <button class="lb-close" id="lbClose" aria-label="Close">
+    <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+  </button>
+  <div class="lb-counter"><span id="lbCurrent">01</span> / <span id="lbTotal">07</span></div>
+
+  <div class="lb-inner">
+    <!-- Image side -->
+    <div class="lb-image-panel" id="lbImagePanel">
+      <div class="lb-image-bg">
+        <div class="lb-deco-text" id="lbDecoText"></div>
+      </div>
+      <button class="lb-nav lb-prev" id="lbPrev" aria-label="Previous project">
+        <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <button class="lb-nav lb-next" id="lbNext" aria-label="Next project">
+        <svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg>
+      </button>
+      <div class="lb-dots" id="lbDots"></div>
+    </div>
+
+    <!-- Info side -->
+    <div class="lb-info-panel">
+      <div>
+        <div class="lb-tag" id="lbTag"></div>
+        <h2 class="lb-title" id="lbTitle"></h2>
+        <p class="lb-desc" id="lbDesc"></p>
+      </div>
+      <div class="lb-meta" id="lbMeta"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MERCH LIGHTBOX ══ -->
+<div class="lb-backdrop" id="merch-lightbox" role="dialog" aria-modal="true">
+  <button class="lb-close" id="mlbClose" aria-label="Close">
+    <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+  </button>
+  <div class="lb-counter"><span id="mlbCurrent">01</span> / <span id="mlbTotal">03</span></div>
+
+  <div class="lb-inner">
+    <!-- Image side -->
+    <div class="lb-image-panel" id="mlbImagePanel">
+      <div class="lb-image-bg">
+        <div class="lb-deco-text" id="mlbDecoText"></div>
+      </div>
+      <button class="lb-nav lb-prev" id="mlbPrev" aria-label="Previous item">
+        <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <button class="lb-nav lb-next" id="mlbNext" aria-label="Next item">
+        <svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg>
+      </button>
+      <div class="lb-dots" id="mlbDots"></div>
+    </div>
+
+    <!-- Info side -->
+    <div class="lb-info-panel">
+      <div>
+        <div class="lb-tag" id="mlbTag"></div>
+        <h2 class="lb-title" id="mlbTitle"></h2>
+        <p class="lb-desc" id="mlbDesc"></p>
+        <a href="#" id="mlbShopBtn" class="lb-shop-btn" target="_blank" rel="noopener">
+          Order This Design
+          <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+      <div class="lb-meta" id="mlbMeta"></div>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo">Demetrius Driscoll </a>
+  <ul class="nav-links">
+    <li><a href="#work">Work</a></li>
+    <li><a href="/tips/">Tips</a></li>
+    <li><a href="#merch">Merch</a></li>
+    <li><a href="#resources">Free Resources</a></li>
+    <li><a href="#about">About</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-shape">
+    <div class="hero-shape-inner">
+      <div class="hero-nav-cols">
+        <a href="#work" class="hero-nav-col">
+          <span class="hero-nav-col-num">01</span>
+          <span class="hero-nav-col-word">Work</span>
+        </a>
+        <a href="#merch" class="hero-nav-col">
+          <span class="hero-nav-col-num">02</span>
+          <span class="hero-nav-col-word">Merch</span>
+        </a>
+        <a href="#resources" class="hero-nav-col">
+          <span class="hero-nav-col-num">03</span>
+          <span class="hero-nav-col-word">Resources</span>
+        </a>
+        <a href="#about" class="hero-nav-col">
+          <span class="hero-nav-col-num">04</span>
+          <span class="hero-nav-col-word">About</span>
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="hero-content">
+    <img src="Images/2025DDDLogoWhiteNoText.png" alt="Demetrius Driscoll" class="hero-logo">
+    <p class="hero-eyebrow">Graphic Designer — Illustrator — Print Production</p>
+    <h1 class="hero-title">
+      Uncommon<br>
+      <em><span class="indent">Design.</span></em>
+    </h1>
+    <div class="hero-bottom">
+      <p class="hero-desc">Illustration, graphic design, and print crafted with intention — work that lives at the intersection of image and language.</p>
+      <a href="#work" class="hero-scroll">
+        <div class="scroll-line"></div>
+        Scroll
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">Illustration <span>✦</span></span>
+    <span class="marquee-item">Print Design <span>✦</span></span>
+    <span class="marquee-item">Design Layout <span>✦</span></span>
+    <span class="marquee-item">Custom Design <span>✦</span></span>
+    <span class="marquee-item">Graphic Design <span>✦</span></span>
+    <span class="marquee-item">Art Direction <span>✦</span></span>
+    <span class="marquee-item">Illustration <span>✦</span></span>
+    <span class="marquee-item">Print Design <span>✦</span></span>
+    <span class="marquee-item">Design Layout <span>✦</span></span>
+    <span class="marquee-item">Custom Design <span>✦</span></span>
+    <span class="marquee-item">Graphic Design <span>✦</span></span>
+    <span class="marquee-item">Art Direction <span>✦</span></span>
+  </div>
+</div>
+
+<!-- WORK -->
+<section id="work">
+  <div class="work-header reveal">
+    <h2 class="work-title">Selected<br><em>Work</em></h2>
+    <span class="work-meta">2020 – 2026</span>
+  </div>
+
+  <div class="projects">
+
+    <div class="p-row p-row-full reveal">
+      <div class="p-card bg-a" data-index="0">
+        <div class="p-thumb">
+          <img src="Images/SparrowGuitarsLogo-web.png" alt="Sparrow Guitars Logo"
+              style="width:100%; height:100%; object-fit:contain; padding:10px;">
+        </div>
+        <div class="p-overlay">
+          <div class="p-info">
+            <div class="p-num">01 —</div>
+            <div class="p-name">Sparrow Guitars</div>
+            <div class="p-type">Graphic Design</div>
+          </div>
+        </div>
+        <div class="p-view-icon">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><line x1="16" y1="16" x2="22" y2="22"/></svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="p-row p-row-2 reveal" style="transition-delay:0.08s">
+      <div class="p-card bg-b" data-index="1">
+        <div class="p-thumb">
+          <img src="Images/BrandingGuidlines.png" alt="Brand Guidelines"
+              style="width:100%; height:100%; object-fit:contain; padding:10px;">
+        </div>
+        <div class="p-overlay">
+          <div class="p-info">
+            <div class="p-num">02 —</div>
+            <div class="p-name">True North Real Estate</div>
+            <div class="p-type">Graphic Design</div>
+          </div>
+        </div>
+        <div class="p-view-icon">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><line x1="16" y1="16" x2="22" y2="22"/></svg>
+        </div>
+      </div>
+      <div class="p-card bg-c" data-index="2">
+        <div class="p-thumb">
+          <img src="Images/LionHeadColorLarge.png" alt="Lion Head"
+              style="width:100%; height:100%; object-fit:cover;">
+        </div>
+        <div class="p-overlay">
+          <div class="p-info">
+            <div class="p-num">03 —</div>
+            <div class="p-name">Head of State</div>
+            <div class="p-type">Illustration</div>
+          </div>
+        </div>
+        <div class="p-view-icon">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><line x1="16" y1="16" x2="22" y2="22"/></svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="p-row p-row-3 reveal" style="transition-delay:0.05s">
+      <div class="p-card bg-d" data-index="3">
+        <div class="p-thumb">
+          <img src="Images/JohnnyWhole-web.jpg" alt="Depp Thoughts"
+              style="width:100%; height:100%; object-fit:cover;">
+        </div>
+        <div class="p-overlay">
+          <div class="p-info">
+            <div class="p-num">04 —</div>
+            <div class="p-name">Depp Thoughts</div>
+            <div class="p-type">Graphite Drawing</div>
+          </div>
+        </div>
+        <div class="p-view-icon">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><line x1="16" y1="16" x2="22" y2="22"/></svg>
+        </div>
+      </div>
+      <div class="p-card bg-e" data-index="4">
+        <div class="p-thumb">
+          <img src="Images/Octavius-web.png" alt="Octavius"
+              style="width:100%; height:100%; object-fit:contain; padding:14px;">
+        </div>
+        <div class="p-overlay">
+          <div class="p-info">
+            <div class="p-num">05 —</div>
+            <div class="p-name">Octavius</div>
+            <div class="p-type">Digital Illustration</div>
+          </div>
+        </div>
+        <div class="p-view-icon">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><line x1="16" y1="16" x2="22" y2="22"/></svg>
+        </div>
+      </div>
+      <div class="p-card bg-f" data-index="5">
+        <div class="p-thumb">
+          <img src="Images/BusinessCardLayoutLee.jpg" alt="The Cupcake Co. Business Card"
+              style="width:100%; height:100%; object-fit:cover; object-position:82% center;">
+        </div>
+        <div class="p-overlay">
+          <div class="p-info">
+            <div class="p-num">06 —</div>
+            <div class="p-name">The Cupcake Co.</div>
+            <div class="p-type">Business Card · Logo Design</div>
+          </div>
+        </div>
+        <div class="p-view-icon">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><line x1="16" y1="16" x2="22" y2="22"/></svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="p-row p-row-full reveal">
+      <div class="p-card bg-g" data-index="6" style="aspect-ratio:16/9;">
+        <div class="p-thumb">
+          <img src="Images/MegRyan-web.png" alt="Meg Ryan ink-style portrait illustration"
+              style="width:100%; height:100%; object-fit:contain;">
+        </div>
+        <div class="p-overlay">
+          <div class="p-info">
+            <div class="p-num">07 —</div>
+            <div class="p-name">Meg Ryan</div>
+            <div class="p-type">Digital Illustration</div>
+          </div>
+        </div>
+        <div class="p-view-icon">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><line x1="16" y1="16" x2="22" y2="22"/></svg>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- STATEMENT -->
+<div class="statement reveal">
+  <div class="stmt-label">Philosophy</div>
+  <p class="stmt-text">Design is not decoration.<br>It is <em>language</em> made visible,<br>intention made <em>tangible.</em></p>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="reveal">
+      <p class="about-eyebrow">About me</p>
+      <h2 class="about-heading">Designing at the edge of <em>image</em> &amp; <em>word.</em></h2>
+      <div class="about-body">
+        <p>I'm a graphic designer with over 2 decades of experience working in print and design. My work spans full brand identities, print collateral, and editorial layouts, alongside personal illustration projects that let me push color, character, and craft in a different direction.</p>
+        <p>Whether I'm building a logo system from the ground up, laying out a magazine spread, or bringing an idea to life in pencil or digital paint, I bring the same attention to detail and the same respect for the process to every project I take on.</p>
+        <p>It's this balance of craft and story that drives everything I create.</p>
+      </div>
+    </div>
+    <div class="reveal" style="transition-delay:0.15s">
+      <div class="portrait">
+        <img src="Images/DemetirusDriscoll.JPG" alt="Demetrius Driscoll"
+            style="width:100%; height:100%; object-fit:cover;">
+        <span class="portrait-bl">Demetrius Driscoll</span>
+        <span class="portrait-br">Designer</span>
+      </div>
+      <div class="disc-list">
+        <div class="disc-item"><span class="disc-name"><em>Illustration</em></span><span class="disc-tag">Primary</span></div>
+        <div class="disc-item"><span class="disc-name">Print &amp; <em>Editorial</em></span><span class="disc-tag">Primary</span></div>
+        <div class="disc-item"><span class="disc-name">Print <em>Production</em></span><span class="disc-tag">Primary</span></div>
+        <div class="disc-item"><span class="disc-name">Art <em>Direction</em></span><span class="disc-tag">Secondary</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MERCH -->
+<section id="merch">
+  <div class="merch-header reveal">
+    <h2 class="merch-title">Shop <em>Merch</em></h2>
+    <span class="merch-meta">Available on <a href="https://www.teepublic.com/user/red-crown-design" target="_blank" rel="noopener">TeePublic</a> &amp; <a href="https://www.redbubble.com/people/DemiDriscoll/shop" target="_blank" rel="noopener">Redbubble</a></span>
+  </div>
+
+  <div class="projects" id="merch-grid">
+
+    <div class="p-row p-row-3 reveal">
+      <div class="p-card bg-a" data-merch-index="0">
+        <div class="p-thumb">
+          <!-- Replace src with your mockup/lifestyle image -->
+          <div class="p-deco">
+            <div class="deco-big">Design<br>01</div>
+            <div class="deco-hr"></div>
+            <div class="deco-sm">Mockup Image</div>
+          </div>
+        </div>
+        <div class="p-overlay">
+          <div class="p-info">
+            <div class="p-num">01 —</div>
+            <div class="p-name">Become the Rust of My Blade</div>
+            <div class="p-type">T-Shirt · Hoodie · Sticker</div>
+          </div>
+        </div>
+        <div class="p-view-icon">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><line x1="16" y1="16" x2="22" y2="22"/></svg>
+        </div>
+      </div>
+
+      <div class="p-card bg-d" data-merch-index="1">
+        <div class="p-thumb">
+          <div class="p-deco">
+            <div class="deco-big">Design<br>02</div>
+            <div class="deco-hr"></div>
+            <div class="deco-sm">Mockup Image</div>
+          </div>
+        </div>
+        <div class="p-overlay">
+          <div class="p-info">
+            <div class="p-num">02 —</div>
+            <div class="p-name">Midnight Mischief</div>
+            <div class="p-type">T-Shirt · Hoodie · Mug</div>
+          </div>
+        </div>
+        <div class="p-view-icon">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><line x1="16" y1="16" x2="22" y2="22"/></svg>
+        </div>
+      </div>
+
+      <div class="p-card bg-e" data-merch-index="2">
+        <div class="p-thumb">
+          <div class="p-deco">
+            <div class="deco-big">Design<br>03</div>
+            <div class="deco-hr"></div>
+            <div class="deco-sm">Mockup Image</div>
+          </div>
+        </div>
+        <div class="p-overlay">
+          <div class="p-info">
+            <div class="p-num">03 —</div>
+            <div class="p-name">Let it Be</div>
+            <div class="p-type">T-Shirt · Poster · Sticker</div>
+          </div>
+        </div>
+        <div class="p-view-icon">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><line x1="16" y1="16" x2="22" y2="22"/></svg>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FREE RESOURCES -->
+<section id="resources">
+  <div class="resources-header reveal">
+    <h2 class="resources-title">Free <em>Resources</em></h2>
+    <p class="resources-desc">Scripts, templates, and tools I've built for my own workflow — free to use. If they save you time, a Tea is always appreciated.</p>
+  </div>
+
+  <!-- Ko-fi callout -->
+  <div class="kofi-callout reveal">
+    <div class="kofi-callout-text">
+      <span class="kofi-label">Support the work</span>
+      <span class="kofi-msg">All files are free. If they're useful to you,<br>consider buying me a Tea.</span>
+    </div>
+    <a href="https://ko-fi.com/demetriusdriscoll" target="_blank" rel="noopener" class="kofi-btn">
+      <!-- Ko-fi cup icon -->
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M18.5 3H5.5C4.12 3 3 4.12 3 5.5V15c0 3.31 2.69 6 6 6h3c3.31 0 6-2.69 6-6v-1h.5c1.93 0 3.5-1.57 3.5-3.5v-4C22 4.57 20.43 3 18.5 3zM18.5 12H18V6h.5c.83 0 1.5.67 1.5 1.5v3c0 .83-.67 1.5-1.5 1.5z"/></svg>
+      Buy Me a Tea
+    </a>
+  </div>
+
+  <!-- Download cards grid -->
+  <div class="dl-grid">
+
+    <!-- Card 1 — Phone Numberizer (real file) -->
+    <div class="dl-card reveal">
+      <div class="dl-icon">
+        <!-- Script / code icon -->
+        <svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+      </div>
+      <div class="dl-tag">InDesign Script</div>
+      <div class="dl-title">Phone <em>Numberizer</em></div>
+      <p class="dl-desc">Automatically formats phone numbers in your InDesign document to a consistent style. Drop it in your Scripts panel and run it — saves a ton of manual find-and-replace work.</p>
+      <a href="Files/phone-numberizer.jsx" download class="dl-btn" onclick="gtag('event','file_download',{file_name:'phone-numberizer.jsx'})">
+        Download Free
+        <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
+      </a>
+    </div>
+
+    <!-- Card 2 — Placeholder -->
+    <div class="dl-card reveal" style="transition-delay:0.08s">
+      <div class="dl-icon">
+        <!-- Template / layout icon -->
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+      </div>
+      <div class="dl-tag">Coming Soon</div>
+      <div class="dl-title">More <em>Templates</em></div>
+      <p class="dl-desc">More free templates and tools are on the way. Check back soon — or follow along on Instagram to know when new resources drop.</p>
+      <a href="#" class="dl-btn" style="opacity:0.4; pointer-events:none;">
+        Coming Soon
+        <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
+      </a>
+    </div>
+
+    <!-- Card 3 — Calendar Wizard (real file) -->
+    <div class="dl-card reveal" style="transition-delay:0.16s">
+      <div class="dl-icon">
+        <!-- Calendar icon -->
+        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      </div>
+      <div class="dl-tag">InDesign Script</div>
+      <div class="dl-title">Calendar <em>Wizard</em></div>
+      <p class="dl-desc">Builds a fully custom calendar page in InDesign from a guided dialog — set the month, fonts, colors, and holidays, preview it live, and it lays out the whole grid for you.</p>
+      <a href="Files/calendar-wizard.jsx" download class="dl-btn" onclick="gtag('event','file_download',{file_name:'calendar-wizard.jsx'})">
+        Download Free
+        <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<!-- ORANGE MARQUEE -->
+<div class="marquee-wrap marquee-orange">
+  <div class="marquee-track">
+    <span class="marquee-item">Illustration <span>✦</span></span>
+    <span class="marquee-item">Print Design <span>✦</span></span>
+    <span class="marquee-item">Custom Work <span>✦</span></span>
+    <span class="marquee-item">Typography <span>✦</span></span>
+    <span class="marquee-item">Illustration <span>✦</span></span>
+    <span class="marquee-item">Print Design <span>✦</span></span>
+    <span class="marquee-item">Custom Work <span>✦</span></span>
+    <span class="marquee-item">Typography <span>✦</span></span>
+    <span class="marquee-item">Illustration <span>✦</span></span>
+    <span class="marquee-item">Print Design <span>✦</span></span>
+    <span class="marquee-item">Custom Work <span>✦</span></span>
+    <span class="marquee-item">Typography <span>✦</span></span>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top reveal">
+    <img src="Images/2025DDDLogoWhiteNoText.png" alt="Demetrius Driscoll" class="footer-logo">
+    <a href="mailto:demi@demetriusdriscoll.design" class="footer-email">demi@demetriusdriscoll.design</a>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2026 Demetrius Driscoll</span>
+    <ul class="footer-socials">
+      <li><a href="https://instagram.com/demetriusdriscolldesign" target="_blank" rel="noopener">Instagram</a></li>
+      <li><a href="https://www.facebook.com/share/1DjJkrKQrR/" target="_blank" rel="noopener">Facebook</a></li>
+    </ul>
+  </div>
+</footer>
+
+<button class="back-to-top" id="backToTop" aria-label="Back to top">
+  <svg viewBox="0 0 24 24"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+</button>
+
+<script>
+// ── Intro loader ───────────────────────────────────────────────
+(function () {
+  const loader = document.getElementById('introLoader');
+  const fill   = document.getElementById('introBarFill');
+  const pct    = document.getElementById('introPct');
+  if (!loader) return;
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.body.classList.add('intro-active');
+
+  function finish() {
+    document.body.classList.remove('intro-active');
+    document.body.classList.add('intro-done');
+    loader.classList.add('done');
+    setTimeout(() => loader.remove(), 900);
+  }
+
+  if (reduceMotion) {
+    pct.textContent = '100';
+    fill.style.width = '100%';
+    setTimeout(finish, 250);
+    return;
+  }
+
+  const duration = 1700;
+  const start = performance.now();
+
+  function tick(now) {
+    const t = Math.min(1, (now - start) / duration);
+    pct.textContent = String(Math.round(t * 100)).padStart(3, '0');
+    fill.style.width = (t * 100) + '%';
+    if (t < 1) {
+      requestAnimationFrame(tick);
+    } else {
+      setTimeout(finish, 400);
+    }
+  }
+  requestAnimationFrame(tick);
+})();
+
+// ── Project data ──────────────────────────────────────────────
+const projects = [
+  {
+    num: '01',
+    title: 'Sparrow <em>Guitars</em>',
+    tag: 'Graphic Design',
+	img: 'Images/SparrowBC.png',
+    desc: 'This branding package for Sparrow Guitars was designed to give the company a bold and cohesive visual voice. The system includes a letterhead, sell sheet, and business cards, each crafted to balance modern professionalism with a sense of energy and edge. Unified by strong typography, clean composition, and a confident color palette, the branding helps position Sparrow Guitars as a company with both style and substance. Unleash Precision. Fly With Tone.',
+    deco: 'Sparrow',
+    bg: '#252520',
+    meta: [
+      { k: 'Year', v: '2025' },
+      { k: 'Discipline', v: 'Graphic Design' },
+      { k: 'Tools', v: 'InDesign, Illustrator' },
+    ]
+  },
+  {
+    num: '02',
+    title:  'True North<br><em>Real Estate</em>',
+    tag: 'Logo Design',
+	img: 'Images/BrandingGuidlinesDetail.png',
+    bgPos: 'center center',
+    desc: 'A full brand identity developed for True North Real Estate, built around the idea of clarity, direction, and trust. The logo mark pairs a clean wordmark with a bold compass-influenced icon — grounding the brand in a sense of guidance without leaning on cliché. The system extends across business cards, signage, and digital applications, maintaining consistency through a restrained palette and confident typography.',
+    deco: 'True North Real Estate',
+    bg: '#2E2A25',
+    meta: [
+      { k: 'Year', v: '2026' },
+      { k: 'Discipline', v: 'Logo Design' },
+      { k: 'Tools', v: 'Illustrator' },
+    ]
+  },
+  {
+    num: '03',
+    title: 'Head of <em>State</em>',
+    tag: 'Print · Illustration',
+	img: 'Images/LionHeadColorLarge.png',
+    desc: 'A personal digital illustration created in Adobe Illustrator as a self-directed challenge. The lion head became a study in detail and patience — building out the layers of the mane, the weight of the features, and the intensity of the gaze entirely through vector work. Less a commission, more a proof of concept. It worked.',
+    deco: 'Meridian',
+    bg: '#1A1F1E',
+    meta: [
+      { k: 'Year', v: '2020' },
+      { k: 'Discipline', v: 'Digital Illustration' },
+      { k: 'Tools', v: 'Fresco/Illustrator' },
+    ]
+  },
+  {
+    num: '04',
+    title: 'Depp <em>Thoughts</em>',
+    tag: 'Graphite Drawing',
+    img: 'Images/JohnnyWhole-web.jpg',
+    desc: 'A graphite portrait study of Johnny Depp as Sam in Benny & Joon — built entirely in pencil, no digital work. The drama lives in the contrast: deep blacks pulled from heavy layering, highlights left raw from the paper itself. Hands, shadow, and a wide-brimmed hat capture the character\'s quiet intensity, like a still pulled from the film but rendered in a different medium entirely. This one is about what graphite can do when you push it.',
+    deco: 'Still Life',
+    bg: '#2A2320',
+    meta: [
+      { k: 'Year', v: '2015' },
+      { k: 'Discipline', v: 'Graphite Drawing' },
+      { k: 'Tools', v: 'Graphite Pencil' },
+    ]
+  },
+  {
+    num: '05',
+    title: '<em>Octavius</em>',
+    tag: 'Digital Illustration',
+    img: 'Images/Octavius-web.png',
+    bgPos: 'center center',
+    bgSize: 'contain',
+    desc: 'A personal digital illustration painted entirely on the iPad in Adobe Fresco — a chance to cut loose with bold color and character design outside of client work. Octavius was built up in layers, balancing loose, painterly brushwork in the limbs and suckers against tight, confident linework holding the form together. Equal parts mascot and creature study, proof that not every project needs a brief to be worth finishing.',
+    deco: 'Octavius',
+    bg: '#1E2024',
+    meta: [
+      { k: 'Year', v: '2024' },
+      { k: 'Discipline', v: 'Digital Illustration' },
+      { k: 'Tools', v: 'Adobe Fresco (iPad)' },
+    ]
+  },
+  {
+    num: '06',
+    title: 'The Cupcake Co.<br><em>Business Card</em>',
+    tag: 'Business Card · Logo Design',
+    img: 'Images/BusinessCardLayoutLee.jpg',
+    bgPos: 'center center',
+    bgSize: 'contain',
+    desc: 'A business card and logo design created for The Cupcake Co, a home bakery run by owner Jennifer Lee. The mark pairs an ornate, hand-lettered-look wordmark with a soft pink-and-gray palette and a decorative flourish, giving the brand an old-fashioned, bakery-shop charm. That same striped pattern and palette carry through to the card itself, keeping the contact details clean and legible while staying true to the brand.',
+    deco: 'Cupcake Co.',
+    bg: '#28251F',
+    meta: [
+      { k: 'Year', v: '2018' },
+      { k: 'Discipline', v: 'Logo Design, Business Card' },
+      { k: 'Tools', v: 'Illustrator, InDesign' },
+    ]
+  },
+  {
+    num: '07',
+    title: 'Meg <em>Ryan</em>',
+    tag: 'Digital Illustration',
+    img: 'Images/MegRyan-web.png',
+    bgPos: 'center center',
+    bgSize: 'contain',
+    desc: 'A black-and-white ink-style portrait of Meg Ryan, first drawn in graphite on paper, then inked digitally on the iPad Pro in Adobe Fresco. The piece is all about contrast: heavy solid blacks, confident linework, and fine hatching carrying the shadows across the face and the sweep of the hair. Looking up and slightly away, the expression is caught somewhere between surprise and wonder. A personal study in how much character you can build with nothing but black and white.',
+    deco: 'Ink',
+    bg: '#0D0D0D',
+    meta: [
+      { k: 'Year', v: '2026' },
+      { k: 'Discipline', v: 'Digital Illustration' },
+      { k: 'Tools', v: 'Graphite, Adobe Fresco (iPad Pro)' },
+    ]
+  }
+];
+
+// ── Lightbox state ────────────────────────────────────────────
+let current = 0;
+
+const lb        = document.getElementById('lightbox');
+const lbPanel   = document.getElementById('lbImagePanel');
+const lbDeco    = document.getElementById('lbDecoText');
+const lbTag     = document.getElementById('lbTag');
+const lbTitle   = document.getElementById('lbTitle');
+const lbDesc    = document.getElementById('lbDesc');
+const lbMeta    = document.getElementById('lbMeta');
+const lbCurrent = document.getElementById('lbCurrent');
+const lbTotal   = document.getElementById('lbTotal');
+const lbDots    = document.getElementById('lbDots');
+
+lbTotal.textContent = String(projects.length).padStart(2,'0');
+
+// Build dots
+projects.forEach((_, i) => {
+  const d = document.createElement('div');
+  d.className = 'lb-dot' + (i === 0 ? ' active' : '');
+  d.addEventListener('click', () => showProject(i));
+  lbDots.appendChild(d);
+});
+
+function showProject(idx) {
+  current = (idx + projects.length) % projects.length;
+  const p = projects[current];
+
+  // Fade content
+  lbDeco.style.opacity = '0';
+  lbTitle.style.opacity = '0';
+
+  setTimeout(() => {
+    lbPanel.style.background = p.bg;
+    lbPanel.style.backgroundImage = p.img ? `url(${p.img})` : 'none';
+    lbPanel.style.backgroundSize = p.bgSize || 'cover';
+    lbPanel.style.backgroundRepeat = 'no-repeat';
+    lbPanel.style.backgroundPosition = p.bgPos || '85% center';
+    lbDeco.textContent = p.deco;
+    lbTag.textContent = p.tag;
+    lbTitle.innerHTML = p.title;
+    lbDesc.textContent = p.desc;
+    lbCurrent.textContent = String(current + 1).padStart(2,'0');
+
+    lbMeta.innerHTML = p.meta
+      .map(m => `<div class="lb-meta-row"><span class="lb-meta-key">${m.k}</span><span class="lb-meta-val">${m.v}</span></div>`)
+      .join('');
+
+    // Update dots
+    document.querySelectorAll('.lb-dot').forEach((d,i) => d.classList.toggle('active', i === current));
+
+    lbDeco.style.opacity = '1';
+    lbTitle.style.opacity = '1';
+  }, 150);
+}
+
+function openLightbox(idx) {
+  current = idx;
+  showProject(current);
+  lb.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeLightbox() {
+  lb.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// Card clicks
+document.querySelectorAll('.p-card[data-index]').forEach(card => {
+  card.addEventListener('click', () => openLightbox(Number(card.dataset.index)));
+});
+
+// Nav
+document.getElementById('lbClose').addEventListener('click', closeLightbox);
+document.getElementById('lbPrev').addEventListener('click', () => showProject(current - 1));
+document.getElementById('lbNext').addEventListener('click', () => showProject(current + 1));
+
+// Backdrop click closes
+lb.addEventListener('click', e => { if (e.target === lb) closeLightbox(); });
+
+// Keyboard
+document.addEventListener('keydown', e => {
+  if (!lb.classList.contains('open')) return;
+  if (e.key === 'Escape') closeLightbox();
+  if (e.key === 'ArrowLeft') showProject(current - 1);
+  if (e.key === 'ArrowRight') showProject(current + 1);
+});
+
+// Touch swipe support
+let tsX = null;
+lb.addEventListener('touchstart', e => { tsX = e.touches[0].clientX; }, { passive: true });
+lb.addEventListener('touchend', e => {
+  if (tsX === null) return;
+  const dx = e.changedTouches[0].clientX - tsX;
+  if (Math.abs(dx) > 50) showProject(current + (dx < 0 ? 1 : -1));
+  tsX = null;
+});
+
+// ── Merch data ────────────────────────────────────────────────
+// For each item:
+//   mockupImg  = lifestyle photo shown in the grid card (person wearing it)
+//   detailImg  = close-up of the design shown inside the lightbox
+//   shopUrl    = direct link to the product page on Redbubble or TeePublic
+const merchItems = [
+  {
+    num: '01',
+    title: 'Become the Rust <em>of My Blade</em>',
+    tag: 'T-Shirt · Hoodie · Sticker',
+    mockupImg: 'Images/BladeGridImage-web.jpg',
+    detailImg: 'Images/BladeDetailImage-web.jpg',
+    desc: 'A Japanese-inspired design featuring a fierce warrior woman in traditional kimono, sword in hand, surrounded by blooming poppies. Bold kanji typography and a warm traditional palette give this design the feel of a vintage poster brought to life. Available on tees, hoodies, and more.',
+    deco: 'Design 01',
+    bg: '#252520',
+    shopUrl: 'https://www.teepublic.com/t-shirt/65332452-become-the-rust-of-my-blade?store_id=317561',
+    meta: [
+      { k: 'Available on', v: 'TeePublic' },
+      { k: 'Products', v: 'T-Shirts, Hoodies, Stickers' },
+    ]
+  },
+  {
+    num: '02',
+    title: 'Midnight <em>Mischief</em>',
+    tag: 'T-Shirt · Hoodie · Mug',
+    mockupImg: 'Images/MidnightGridImage-web.jpg',
+    detailImg: 'Images/MidnightDetail.png',
+    desc: 'Embrace the chaos with our Midnight Mischief tee. This bold retro-style black cat design channels vintage Halloween energy with a modern edge. Whether you are the one crossing paths or the one being crossed, this shirt is for those who live a little dangerously — and look good doing it.',
+    deco: 'Design 02',
+    bg: '#2A2320',
+    shopUrl: 'https://www.teepublic.com/t-shirt/78313469-midnight-mischief?store_id=317561',
+    meta: [
+      { k: 'Available on', v: 'TeePublic' },
+      { k: 'Products', v: 'T-Shirts, Hoodies, Mugs' },
+    ]
+  },
+  {
+    num: '03',
+    title: 'Let <em>It Be</em>',
+    tag: 'T-Shirt · Poster · Sticker',
+    mockupImg: 'Images/LetItBeGrideImage-web.jpg',
+    detailImg: 'Images/LetItBeDetail.png',
+    desc: 'A vintage tattoo-inspired design rooted in the idea that happiness isn\'t a destination — it\'s a practice. Two swallows, red roses, and a hand-scrolled banner carry the words "let it be," wrapped around the quiet symbolism of yin and yang. Bold, classic, and worn best by people who\'ve learned when to hold on and when to let go.',
+    deco: 'Design 03',
+    bg: '#1E2024',
+    shopUrl: 'https://www.teepublic.com/t-shirt/9121846-let-it-be-tattoo?store_id=317561',
+    meta: [
+      { k: 'Available on', v: 'TeePublic' },
+      { k: 'Products', v: 'T-Shirts, Posters, Stickers' },
+    ]
+  }
+];
+
+// ── Merch lightbox state ───────────────────────────────────────
+let mlbCurrent = 0;
+
+const mlb        = document.getElementById('merch-lightbox');
+const mlbPanel   = document.getElementById('mlbImagePanel');
+const mlbDeco    = document.getElementById('mlbDecoText');
+const mlbTag     = document.getElementById('mlbTag');
+const mlbTitle   = document.getElementById('mlbTitle');
+const mlbDesc    = document.getElementById('mlbDesc');
+const mlbMeta    = document.getElementById('mlbMeta');
+const mlbShopBtn = document.getElementById('mlbShopBtn');
+const mlbCurrentEl = document.getElementById('mlbCurrent');
+const mlbTotalEl   = document.getElementById('mlbTotal');
+const mlbDotsEl    = document.getElementById('mlbDots');
+
+mlbTotalEl.textContent = String(merchItems.length).padStart(2,'0');
+
+// Build merch dots
+merchItems.forEach((_, i) => {
+  const d = document.createElement('div');
+  d.className = 'lb-dot' + (i === 0 ? ' active' : '');
+  d.addEventListener('click', () => showMerch(i));
+  mlbDotsEl.appendChild(d);
+});
+
+// Swap in the mockup image on the grid cards
+document.querySelectorAll('[data-merch-index]').forEach(card => {
+  const idx = Number(card.dataset.merchIndex);
+  const item = merchItems[idx];
+  if (item && item.mockupImg) {
+    card.querySelector('.p-thumb').innerHTML =
+      `<img src="${item.mockupImg}" alt="${item.num}" style="width:100%;height:100%;object-fit:cover;">`;
+  }
+});
+
+function showMerch(idx) {
+  mlbCurrent = (idx + merchItems.length) % merchItems.length;
+  const m = merchItems[mlbCurrent];
+
+  mlbDeco.style.opacity = '0';
+  mlbTitle.style.opacity = '0';
+
+  setTimeout(() => {
+    mlbPanel.style.background = m.bg;
+    if (m.detailImg) {
+      mlbPanel.style.backgroundImage = `url(${m.detailImg})`;
+      mlbPanel.style.backgroundSize = 'contain';
+      mlbPanel.style.backgroundRepeat = 'no-repeat';
+      mlbPanel.style.backgroundPosition = 'center';
+    } else {
+      mlbPanel.style.backgroundImage = 'none';
+    }
+    mlbDeco.textContent = m.deco;
+    mlbTag.textContent = m.tag;
+    mlbTitle.innerHTML = m.title;
+    mlbDesc.textContent = m.desc;
+    mlbShopBtn.href = m.shopUrl;
+    mlbCurrentEl.textContent = String(mlbCurrent + 1).padStart(2,'0');
+
+    mlbMeta.innerHTML = m.meta
+      .map(r => `<div class="lb-meta-row"><span class="lb-meta-key">${r.k}</span><span class="lb-meta-val">${r.v}</span></div>`)
+      .join('');
+
+    document.querySelectorAll('#mlbDots .lb-dot').forEach((d,i) => d.classList.toggle('active', i === mlbCurrent));
+
+    mlbDeco.style.opacity = '1';
+    mlbTitle.style.opacity = '1';
+  }, 150);
+}
+
+function openMerchLightbox(idx) {
+  mlbCurrent = idx;
+  showMerch(mlbCurrent);
+  mlb.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeMerchLightbox() {
+  mlb.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// Merch card clicks
+document.querySelectorAll('[data-merch-index]').forEach(card => {
+  card.addEventListener('click', () => openMerchLightbox(Number(card.dataset.merchIndex)));
+});
+
+document.getElementById('mlbClose').addEventListener('click', closeMerchLightbox);
+document.getElementById('mlbPrev').addEventListener('click', () => showMerch(mlbCurrent - 1));
+document.getElementById('mlbNext').addEventListener('click', () => showMerch(mlbCurrent + 1));
+mlb.addEventListener('click', e => { if (e.target === mlb) closeMerchLightbox(); });
+
+document.addEventListener('keydown', e => {
+  if (!mlb.classList.contains('open')) return;
+  if (e.key === 'Escape') closeMerchLightbox();
+  if (e.key === 'ArrowLeft') showMerch(mlbCurrent - 1);
+  if (e.key === 'ArrowRight') showMerch(mlbCurrent + 1);
+});
+
+let mlbTsX = null;
+mlb.addEventListener('touchstart', e => { mlbTsX = e.touches[0].clientX; }, { passive: true });
+mlb.addEventListener('touchend', e => {
+  if (mlbTsX === null) return;
+  const dx = e.changedTouches[0].clientX - mlbTsX;
+  if (Math.abs(dx) > 50) showMerch(mlbCurrent + (dx < 0 ? 1 : -1));
+  mlbTsX = null;
+});
+
+// ── Custom cursor ─────────────────────────────────────────────
+const dot = document.getElementById('cDot');
+const ring = document.getElementById('cRing');
+let mx=0, my=0, rx=0, ry=0;
+document.addEventListener('mousemove', e => {
+  mx=e.clientX; my=e.clientY;
+  dot.style.left=mx+'px'; dot.style.top=my+'px';
+});
+(function loop(){
+  rx+=(mx-rx)*0.12; ry+=(my-ry)*0.12;
+  ring.style.left=rx+'px'; ring.style.top=ry+'px';
+  requestAnimationFrame(loop);
+})();
+document.querySelectorAll('a,.p-card,.disc-item,.lb-nav,.lb-close,.lb-dot,.lb-shop-btn,.back-to-top').forEach(el=>{
+  el.addEventListener('mouseenter',()=>ring.classList.add('hover'));
+  el.addEventListener('mouseleave',()=>ring.classList.remove('hover'));
+});
+
+// ── Nav reveal ────────────────────────────────────────────────
+const nav = document.getElementById('nav');
+const backToTop = document.getElementById('backToTop');
+function updateNav() {
+  const pastHero = scrollY > window.innerHeight * 0.6;
+  nav.classList.toggle('visible', pastHero);
+  nav.classList.toggle('bg', pastHero);
+  backToTop.classList.toggle('visible', pastHero);
+}
+window.addEventListener('scroll', updateNav);
+updateNav();
+
+backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+// ── Scroll reveal ─────────────────────────────────────────────
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); obs.unobserve(e.target); }});
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>

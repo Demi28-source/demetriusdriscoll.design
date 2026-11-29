@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tips &amp; Tricks — Demetrius Driscoll</title>
+  <meta name="description" content="Practical design tips from Demetrius Driscoll: typography, layout, InDesign, print production and color."/>
+  <link rel="canonical" href="https://demetriusdriscoll.design/tips/"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:title" content="Tips &amp; Tricks — Demetrius Driscoll"/>
+  <meta property="og:description" content="Practical design tips from Demetrius Driscoll: typography, layout, InDesign, print production and color."/>
+  <meta property="og:url" content="https://demetriusdriscoll.design/tips/"/>
+  <meta property="og:image" content="https://demetriusdriscoll.design/Images/og-image.png"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZGTQLHJXXR"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-ZGTQLHJXXR');</script>
+  <link rel="icon" type="image/png" sizes="512x512" href="/Images/favicon-512.png"/>
+  <link rel="icon" type="image/png" sizes="32x32" href="/Images/favicon-32.png"/>
+  <link rel="apple-touch-icon" sizes="180x180" href="/Images/favicon-180.png"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Syne:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="/tips/tips.css"/>
+</head>
+<body>
+<nav>
+  <a href="/" class="nav-logo">Demetrius Driscoll</a>
+  <ul class="nav-links">
+    <li><a href="/#work">Work</a></li>
+    <li><a href="/tips/" aria-current="page">Tips</a></li>
+    <li><a href="/#merch">Merch</a></li>
+    <li><a href="/#resources">Free Resources</a></li>
+    <li><a href="/#about">About</a></li>
+  </ul>
+</nav>
+<main class="wrap">
+<header class="tips-head">
+  <p class="eyebrow">Design notes</p>
+  <h1 class="tips-title">Tips &amp; <em>Tricks</em></h1>
+  <p class="tips-intro">Small, practical things that make print and digital design read better. Pick a topic, or browse them all.</p>
+</header>
+<div class="filters" role="group" aria-label="Filter by category">
+  <button class="filter" data-cat="all" aria-pressed="true">All<span>1</span></button>
+  <button class="filter" data-cat="typography" aria-pressed="false">Typography<span>1</span></button>
+</div>
+<section class="grid">
+  <a class="card" href="/tips/leading-basics/" data-cat="typography">
+    <div class="card-img"><img src="/tips/images/leading-basics/01.jpg" alt="" loading="lazy" width="1600" height="1600"></div>
+    <p class="eyebrow">Typography</p>
+    <h2 class="card-title">Leading: the same paragraph, three ways</h2>
+    <p class="card-sum">How the space between lines changes how easily a paragraph reads, and a good starting range for body text.</p>
+  </a>
+</section>
+<p class="empty" hidden>No tips in this category yet.</p>
+</main>
+<footer>
+  <a href="mailto:demi@demetriusdriscoll.design">demi@demetriusdriscoll.design</a>
+  <ul>
+    <li><a href="https://instagram.com/demetriusdriscolldesign" target="_blank" rel="noopener">Instagram</a></li>
+    <li><a href="https://www.facebook.com/share/1DjJkrKQrR/" target="_blank" rel="noopener">Facebook</a></li>
+    <li><a href="https://bsky.app/profile/demetriusdriscoll.bsky.social" target="_blank" rel="noopener">Bluesky</a></li>
+  </ul>
+  <span>&copy; 2026 Demetrius Driscoll</span>
+</footer>
+<script>
+(function () {
+  var buttons = document.querySelectorAll('.filter');
+  var cards = document.querySelectorAll('.card');
+  var empty = document.querySelector('.empty');
+  function show(cat) {
+    var n = 0;
+    cards.forEach(function (c) {
+      var on = cat === 'all' || c.dataset.cat === cat;
+      c.hidden = !on; if (on) n++;
+    });
+    buttons.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.cat === cat ? 'true' : 'false'); });
+    if (empty) empty.hidden = n > 0;
+  }
+  buttons.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var cat = b.dataset.cat;
+      history.replaceState(null, '', cat === 'all' ? location.pathname : '#' + cat);
+      show(cat);
+    });
+  });
+  var start = decodeURIComponent(location.hash.slice(1));
+  show(document.querySelector('.filter[data-cat="' + start + '"]') ? start : 'all');
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+{
+  "categories": [
+    "Typography",
+    "Layout",
+    "InDesign",
+    "Print production",
+    "Color"
+  ],
+  "tips": [
+    {
+      "slug": "leading-basics",
+      "title": "Leading: the same paragraph, three ways",
+      "category": "Typography",
+      "date": "2026-11-22",
+      "summary": "How the space between lines changes how easily a paragraph reads, and a good starting range for body text.",
+      "series": {
+        "name": "Leading",
+        "part": 1
+      },
+      "images": [
+        {
+          "src": "01.jpg",
+          "alt": "Three copies of the same paragraph set at 100% leading (tight), Auto leading of about 120%, and 140% leading (open), each with a label describing how it reads."
+        }
+      ]
+    }
+  ]
+}
