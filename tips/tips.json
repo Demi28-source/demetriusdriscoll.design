@@ -13,15 +13,23 @@
       "category": "Typography",
       "date": "2026-11-22",
       "summary": "How the space between lines changes how easily a paragraph reads, and a good starting range for body text.",
-      "series": {
-        "name": "Leading",
-        "part": 1
-      },
+      "series": { "name": "Leading", "part": 1 },
       "images": [
-        {
-          "src": "01.jpg",
-          "alt": "Three copies of the same paragraph set at 100% leading (tight), Auto leading of about 120%, and 140% leading (open), each with a label describing how it reads."
-        }
+        { "src": "01.jpg", "alt": "Three copies of the same paragraph set at 100% leading (tight), Auto leading of about 120%, and 140% leading (open), each with a label describing how it reads." }
+      ]
+    },
+    {
+      "slug": "leading-by-type-size",
+      "title": "Leading isn't one number: headlines, body, all caps and captions",
+      "category": "Typography",
+      "date": "2026-11-29",
+      "summary": "Different kinds of text want different leading. Starting ranges for headlines, body text, all caps and small text.",
+      "series": { "name": "Leading", "part": 2 },
+      "images": [
+        { "src": "01.jpg", "alt": "Headlines slide: a three-line headline set at 90pt with 90pt leading (100%), with the guideline 90 to 115% because big type looks gappy at body leading." },
+        { "src": "02.jpg", "alt": "Body text slide: a paragraph set at 30pt with 40.5pt leading (135%), with the guideline 120 to 145% because it gives the eye room to find the next line." },
+        { "src": "03.jpg", "alt": "All caps slide: an all-caps headline set at 73pt with 73pt leading (100%) and 10% tracking, with the guideline 90 to 110% plus 5 to 12% tracking because capitals have no descenders." },
+        { "src": "04.jpg", "alt": "Captions and small text slide: a paragraph set at 24pt with 33.6pt leading (140%), with the guideline 125 to 150% because small type needs relatively more air." }
       ]
     }
   ]
