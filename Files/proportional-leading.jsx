@@ -22,6 +22,12 @@
         return;
     }
 
+    // On a Mac, closing a script window can hand focus to another app.
+    // This pulls InDesign back to the front.
+    function bringInDesignForward() {
+        try { app.activate(); } catch (e) {}
+    }
+
     // ---------- settings (remember last-used values) ----------
     function loadSettings() {
         var s = { pct: 135, round: 0, whole: false };
@@ -100,7 +106,9 @@
     };
 
     pctField.active = true;
-    if (w.show() !== 1) return;
+    var result = w.show();
+    bringInDesignForward();
+    if (result !== 1) return;
 
     settings.pct = parsePercent(pctField.text);
     settings.round = roundList.selection ? roundList.selection.index : 0;
@@ -211,6 +219,8 @@
     }
 
     app.doScript(main, ScriptLanguage.JAVASCRIPT, undefined, UndoModes.ENTIRE_SCRIPT, SCRIPT_NAME + " " + settings.pct + "%");
+
+    bringInDesignForward();
 
     if (changedRuns === 0) {
         alert("No text was found in the selection.", SCRIPT_NAME);
