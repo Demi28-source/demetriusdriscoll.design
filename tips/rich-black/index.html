@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Rich black vs. plain black: when to use each — Tips &amp; Tricks</title>
+  <meta name="description" content="Why 100% K prints as a dark gray on big areas, the C60 M40 Y40 K100 rich black recipe, and why small text should stay plain black."/>
+  <link rel="canonical" href="https://demetriusdriscoll.design/tips/rich-black/"/>
+  <meta property="og:type" content="article"/>
+  <meta property="og:title" content="Rich black vs. plain black: when to use each — Tips &amp; Tricks"/>
+  <meta property="og:description" content="Why 100% K prints as a dark gray on big areas, the C60 M40 Y40 K100 rich black recipe, and why small text should stay plain black."/>
+  <meta property="og:url" content="https://demetriusdriscoll.design/tips/rich-black/"/>
+  <meta property="og:image" content="https://demetriusdriscoll.design/tips/images/rich-black/01.jpg"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZGTQLHJXXR"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-ZGTQLHJXXR');</script>
+  <link rel="icon" type="image/png" sizes="512x512" href="/Images/favicon-512.png"/>
+  <link rel="icon" type="image/png" sizes="32x32" href="/Images/favicon-32.png"/>
+  <link rel="apple-touch-icon" sizes="180x180" href="/Images/favicon-180.png"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Syne:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="/tips/tips.css"/>
+</head>
+<body>
+<nav>
+  <a href="/" class="nav-logo">Demetrius Driscoll</a>
+  <ul class="nav-links">
+    <li><a href="/#work">Work</a></li>
+    <li><a href="/tips/" aria-current="page">Tips</a></li>
+    <li><a href="/#merch">Merch</a></li>
+    <li><a href="/#resources">Free Resources</a></li>
+    <li><a href="/#about">About</a></li>
+  </ul>
+</nav>
+<main class="wrap">
+<a class="crumb" href="/tips/">← All tips</a>
+<header class="tip-head">
+  <p class="eyebrow">Color</p>
+  <h1 class="tip-title">Rich black vs. plain black: when to use each</h1>
+  <p class="meta"><time datetime="2026-12-20">December 20, 2026</time> · <a href="/tips/#color">More color tips</a></p>
+</header>
+
+<article class="tip-body">
+<p class="lede">On screen, black is just black. On a printing press it's ink on paper, and one layer of black ink doesn't cover as well as you'd expect. That's where rich black comes in, and also where it can cause trouble.</p>
+
+<h2>Plain black prints as a dark gray</h2>
+<figure><img src="/tips/images/rich-black/01.jpg" alt="Two squares: 100% K (0/0/0/100) shown as a dark charcoal labeled simulated print, next to rich black (60/40/40/100) shown as true black, above the headline Black isn&#x27;t just black." loading="lazy" width="1600" height="1600"></figure>
+<p>A 100% K black (C0 M0 Y0 K100) is a single layer of black ink. On small things like body text it looks black. Spread it across a big background or a bold shape, though, and it reads as a dark, slightly flat charcoal next to anything deeper. The left square on the slide is a simulation, since every screen shows true black the same way.</p>
+
+<h2>The recipe: C60 M40 Y40 K100</h2>
+<figure><img src="/tips/images/rich-black/02.jpg" alt="A rich black square next to the text: this adds up to 240% total ink, use it for backgrounds, big headlines and large shapes. Headline: The recipe, C60 M40 Y40 K100." loading="lazy" width="1600" height="1600"></figure>
+<p>Rich black adds cyan, magenta and yellow under the black ink to make it denser. <strong>C60 M40 Y40 K100</strong> is the neutral mix most printers recommend. It adds up to <strong>240% total ink</strong>, so it prints deep without soaking the paper. Use it for:</p>
+<ul>
+  <li>Backgrounds and large solid areas</li>
+  <li>Big headlines and bold display type</li>
+  <li>Large shapes, panels and borders</li>
+</ul>
+<p>In InDesign, the built-in [Black] swatch is plain 100% K, so make your own "Rich Black" swatch and use it for big fills.</p>
+
+<h2>Keep small text at 100% K</h2>
+<figure><img src="/tips/images/rich-black/03.jpg" alt="A large script letter D in rich black with cyan, magenta and yellow edges showing where the plates shifted, labeled zoomed in, exaggerated. Text explains that small type should stay C0 M0 Y0 K100." loading="lazy" width="1600" height="1600"></figure>
+<p>Rich black is four inks printed on top of each other, and on press the four plates never line up perfectly. On a big area you'll never notice. On small type, even a tiny shift leaves colored edges peeking out from behind the letters, and the text looks fuzzy. The slide exaggerates it so you can see it on a phone.</p>
+<p>So body text, captions, fine lines and thin rules stay plain <strong>C0 M0 Y0 K100</strong>. They'll look crisp and black at that size.</p>
+
+<h2>Never use Registration black</h2>
+<figure><img src="/tips/images/rich-black/04.jpg" alt="A black square next to text explaining that registration black is 400% ink, smears and dries slowly, and is meant for crop marks only, and that printers&#x27; ink limits are usually 240 to 300%. Headline: Never use registration black, C100 M100 Y100 K100." loading="lazy" width="1600" height="1600"></figure>
+<p>The [Registration] swatch is <strong>C100 M100 Y100 K100</strong>, which is 400% ink. It exists so crop and registration marks print on every plate. Used in your artwork, all that ink smears, dries slowly and can transfer onto the next sheet.</p>
+<p>Every printer has a total ink limit, usually somewhere between 240% and 300% depending on the press and paper. If you're not sure, ask before you send files.</p>
+
+<h2>See it on screen in InDesign</h2>
+<p>InDesign normally shows all blacks as rich black, so plain and rich black look the same while you work. To see the difference, go to <strong>Settings → Appearance of Black</strong> and set On Screen to <strong>Display All Blacks Accurately</strong>.</p>
+
+<p><strong>The takeaway:</strong> rich black for big areas, plain 100% K for small text and fine lines, and never Registration. Treat the numbers as starting points, and let your printer have the final word.</p>
+
+</article>
+<nav class="pager" aria-label="More tips"><a href="/tips/leading-by-type-size/"><span class="meta">← Previous tip</span><span class="card-title">Leading isn&#x27;t one number: headlines, body, all caps and captions</span></a></nav>
+</main>
+<footer>
+  <a href="mailto:demi@demetriusdriscoll.design">demi@demetriusdriscoll.design</a>
+  <ul>
+    <li><a href="https://instagram.com/demetriusdriscolldesign" target="_blank" rel="noopener">Instagram</a></li>
+    <li><a href="https://www.facebook.com/share/1DjJkrKQrR/" target="_blank" rel="noopener">Facebook</a></li>
+    <li><a href="https://bsky.app/profile/demetriusdriscoll.bsky.social" target="_blank" rel="noopener">Bluesky</a></li>
+  </ul>
+  <span>&copy; 2026 Demetrius Driscoll</span>
+</footer>
+
+</body>
+</html>
